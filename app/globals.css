@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #101828;
+  --color-sidebar: #0c1222;
+  --color-canvas: #f6f7f9;
+  --color-muted: #667085;
+  --color-line: #e4e7ec;
+  --color-brand: #4f46e5;
+  --color-brand-dark: #4338ca;
+  --color-lime-accent: #a6e22e;
+  --font-display: var(--font-space), "Space Grotesk", sans-serif;
+  --font-sans: var(--font-inter), Inter, system-ui, sans-serif;
+  --shadow-card: 0 1px 2px rgba(16,24,40,.05), 0 8px 24px -12px rgba(16,24,40,.12);
+  --shadow-pop: 0 12px 40px -12px rgba(16,24,40,.28);
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); }
+::selection { background: #c7d2fe; }
+* { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+
+@layer components {
+.focus-ring:focus-visible { outline: 3px solid rgba(79,70,229,.35); outline-offset: 2px; }
+.card { background:#fff; border:1px solid var(--color-line); border-radius:18px; box-shadow: var(--shadow-card); min-width:0; }
+main section, main article, main li { min-width:0; }
+.recharts-responsive-container { max-width:100%; }
+.input { width:100%; border:1px solid var(--color-line); background:#fff; border-radius:12px; padding:.65rem .85rem; font-size:.925rem; outline:none; transition:border-color .15s, box-shadow .15s; }
+.input:focus { border-color:#818cf8; box-shadow:0 0 0 3px rgba(79,70,229,.18); }
+.input-error { border-color:#fda4af !important; box-shadow:0 0 0 3px rgba(225,29,72,.12) !important; }
+.label { display:block; font-size:.82rem; font-weight:600; margin-bottom:.4rem; }
+.field-error { color:#be123c; font-size:.8rem; margin-top:.35rem; }
+
+}
+
+@keyframes rise { from { opacity:0; transform:translateY(10px);} to { opacity:1; transform:none;} }
+@keyframes pop { from { opacity:0; transform:scale(.97) translateY(6px);} to { opacity:1; transform:none;} }
+@keyframes shimmer { from { background-position: 200% 0;} to { background-position: -200% 0;} }
+.animate-rise { animation: rise .45s ease both; }
+.animate-pop { animation: pop .22s ease both; }
+.skeleton { background: linear-gradient(90deg,#eceff3 25%,#f7f9fb 50%,#eceff3 75%); background-size:200% 100%; animation: shimmer 1.3s infinite; border-radius:12px; }
+.dragging { opacity:.45; }
+.drop-active { outline:2px dashed #818cf8; outline-offset:-6px; background:#eef2ff !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
