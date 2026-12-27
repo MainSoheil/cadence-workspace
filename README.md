@@ -9,7 +9,7 @@ without rewriting the UI.
 🎨 **Figma design:** https://www.figma.com/design/7rqWdWGewuqMTaSr4jXln7
 (design system, overview, board, analytics, mobile)
 
-🚀 **Live demo:** <!-- LIVE_URL --> _deployment link added after publish_
+🚀 **Live demo:** https://cadence-workspace-one.vercel.app
 
 > Demo login: open `/login` and choose **“Explore the demo as Soheil”** —
 > no credentials needed. Any email with a 6+ character password also works.
